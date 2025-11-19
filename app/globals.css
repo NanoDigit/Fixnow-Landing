@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased;
+  }
+}
+
+/* Gradient Blue Button Style */
+@layer components {
+  .gradient-blue-button {
+    position: relative;
+  }
+  
+  .gradient-blue-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at center, #0EA0E7 0%, #0EA0E7 50%, #6EC7F1 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    filter: blur(12px);
+    z-index: -1;
+  }
+  
+  .gradient-blue-button:hover::before {
+    opacity: 0.8;
+  }
+  
+  .gradient-blue-button:hover {
+    box-shadow: 
+      0 40px 16px 0 rgba(12, 57, 237, 0.03),
+      inset -3px -3px 4px 0 rgba(191, 229, 251, 0.4),
+      inset 4px 4px 4px 0 rgba(19, 26, 228, 0.1),
+      0 0 24px rgba(14, 160, 231, 0.6),
+      0 0 40px rgba(110, 199, 241, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  .gradient-blue-button:active {
+    transform: translateY(0);
+  }
+}
+
